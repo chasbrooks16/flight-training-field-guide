@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Flight Log | Chas Brooks</title>
+  <style>
+    :root{--navy:#002e5d;--blue:#0062b8;--orange:#ef6b2e;--paper:#dfe7ee;--ink:#172b3d;--muted:#586b7d;--line:#c0ceda;--white:#f1f5f8;--green:#19724d}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Segoe UI Variable",Aptos,system-ui,-apple-system,sans-serif}
+    a{color:var(--blue)}.top{background:var(--navy);color:#fff;padding:.8rem 1.2rem}.top-inner{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}.brand{color:white;text-decoration:none;font-weight:800;letter-spacing:.12em}.brand span{color:#ffb387}.nav{display:flex;gap:.25rem;flex-wrap:wrap}.nav a{padding:.4rem .65rem;border-radius:99px;color:#fff;text-decoration:none;font-size:.87rem}.nav a:hover{background:#ffffff22}
+    main{width:min(1100px,calc(100% - 2rem));margin:auto;padding:2.4rem 0 4rem}.eyebrow{margin:0 0 .45rem;color:var(--blue);font-size:.75rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    h1,h2,h3{color:var(--navy);line-height:1.15;font-family:"Aptos Display","Segoe UI Variable Display","Segoe UI Variable",system-ui,sans-serif}h1{margin:.1rem 0 .5rem;font-size:clamp(2.1rem,5vw,3.4rem)}h2{margin:0 0 .55rem;font-size:1.5rem}h3{margin:0 0 .5rem;font-size:1.08rem}
+    p{margin:.45rem 0 1rem}.muted{color:var(--muted)}.panel{margin:1rem 0;padding:clamp(1rem,3vw,1.6rem);border:1px solid var(--line);border-radius:20px;background:#edf2f6;box-shadow:0 8px 24px #002e5d0b}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin:1.2rem 0}.metric{padding:1rem;border-radius:16px;background:#dce6ee}.metric b{display:block;color:var(--navy);font-size:1.75rem;line-height:1.1}.metric span{font-size:.82rem;color:var(--muted)}
+    .form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}.field{display:flex;flex-direction:column;gap:.3rem}.field label{font-size:.82rem;font-weight:750;color:var(--navy)}input{width:100%;min-height:42px;padding:.55rem .65rem;border:1px solid #b9c8d7;border-radius:9px;background:white;color:var(--ink)}input:focus{outline:3px solid #8fc5f0;outline-offset:1px}
+    .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}.button{min-height:44px;padding:.6rem .95rem;border:0;border-radius:99px;color:white;background:var(--blue);font:750 .9rem "Segoe UI Variable",Aptos,system-ui,sans-serif;cursor:pointer}.button:hover{background:var(--navy)}.button.secondary{color:var(--navy);background:#dce6ee;border:1px solid var(--line)}.button.danger{color:#85380f;background:#fff0e8;border:1px solid #f3c3a8}
+    .help{font-size:.83rem;color:var(--muted)}.baseline-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem}.milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem}.milestone{display:flex;align-items:center;gap:.6rem;padding:.8rem;border:1px solid var(--line);border-radius:12px;background:#e7eef4}.milestone input{width:1.05rem;min-height:auto;accent-color:var(--blue)}.milestone.done{border-color:#9ac8e8;background:#dceaf4}.progress-info{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--muted)}.track{height:.7rem;margin:.5rem 0 1rem;border-radius:99px;background:#c9d8e5;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));transition:width .2s}
+    .table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:.7rem .55rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--navy);font-size:.8rem}td{font-size:.9rem}.delete-row{border:0;background:transparent;color:#a44218;text-decoration:underline;cursor:pointer}
+    .notice{padding:.8rem 1rem;border-left:4px solid var(--orange);border-radius:0 12px 12px 0;background:#fff7f1;color:#594230}.status{min-height:1.5rem;color:var(--green);font-weight:700}.empty{text-align:center;color:var(--muted);padding:1.5rem}
+    footer{padding:1.3rem;text-align:center;color:#eaf3fb;background:var(--navy)}footer a{color:white}
+    @media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.form-grid,.baseline-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:760px){.milestones{grid-template-columns:repeat(2,1fr)}.top-inner{align-items:flex-start;flex-direction:column}}
+    @media(max-width:480px){.form-grid,.baseline-grid,.milestones{grid-template-columns:1fr}main{width:calc(100% - 1.25rem)}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="top-inner">
+    <a class="brand" href="index.html">CHAS <span>BROOKS</span></a>
+    <nav class="nav" aria-label="Main navigation"><a href="index.html">Portfolio</a><a href="aviation.html">Aviation</a><a href="scratch.html">Scratch page</a><a href="resume.html">Résumé</a></nav>
+  </div></header>
+  <main>
+    <p class="eyebrow">IS 201 web app · local flight log</p><h1>Flight Logbook</h1>
+    <p class="muted">Record flights, keep a running total, and see your next milestones. Your entries stay in this browser on this device.</p>
+    <div class="notice"><strong>Starting point:</strong> the résumé reports 270+ total hours, 160 PIC, 150 cross-country, and 55 instrument hours. The app uses those figures as a baseline; edit them to your exact current totals. Logged categories can overlap.</div>
+    <section class="metrics" aria-label="Running flight totals">
+      <div class="metric"><b id="total-hours">—</b><span>Total hours</span></div><div class="metric"><b id="pic-hours">—</b><span>Pilot in command</span></div><div class="metric"><b id="xc-hours">—</b><span>Cross-country</span></div><div class="metric"><b id="instrument-hours">—</b><span>Instrument</span></div>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">Adjust carry-over</p><h2>Set your starting totals</h2><p class="help">These are hours already logged before using this app. New flights are added to them.</p>
+      <form id="baseline-form" class="baseline-grid">
+        <div class="field"><label for="base-total">Total hours</label><input id="base-total" type="number" min="0" step="0.1" value="270" required></div>
+        <div class="field"><label for="base-pic">PIC hours</label><input id="base-pic" type="number" min="0" step="0.1" value="160" required></div>
+        <div class="field"><label for="base-xc">Cross-country hours</label><input id="base-xc" type="number" min="0" step="0.1" value="150" required></div>
+        <div class="field"><label for="base-inst">Instrument hours</label><input id="base-inst" type="number" min="0" step="0.1" value="55" required></div>
+        <div class="actions" style="grid-column:1/-1"><button class="button secondary" type="submit">Save baseline</button><span id="baseline-status" class="status" aria-live="polite"></span></div>
+      </form>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">Add a new entry</p><h2>Log a flight</h2>
+      <form id="flight-form">
+        <div class="form-grid">
+          <div class="field"><label for="flight-date">Date</label><input id="flight-date" name="date" type="date" required></div>
+          <div class="field"><label for="aircraft">Aircraft / tail number</label><input id="aircraft" name="aircraft" maxlength="50" placeholder="Cessna 150 · N3376V" required></div>
+          <div class="field"><label for="route">Route</label><input id="route" name="route" maxlength="80" placeholder="KOLV → KMKL" required></div>
+          <div class="field"><label for="flight-total">Total time</label><input id="flight-total" name="total" type="number" min="0.1" step="0.1" required></div>
+          <div class="field"><label for="flight-pic">PIC time</label><input id="flight-pic" name="pic" type="number" min="0" step="0.1" value="0"></div>
+          <div class="field"><label for="flight-xc">Cross-country</label><input id="flight-xc" name="xc" type="number" min="0" step="0.1" value="0"></div>
+          <div class="field"><label for="flight-night">Night</label><input id="flight-night" name="night" type="number" min="0" step="0.1" value="0"></div>
+          <div class="field"><label for="flight-instrument">Instrument</label><input id="flight-instrument" name="instrument" type="number" min="0" step="0.1" value="0"></div>
+        </div>
+        <div class="actions"><button class="button" type="submit">Add flight</button><button class="button secondary" id="export-csv" type="button">Export entries as CSV</button></div>
+        <p id="form-status" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">Next steps</p><h2>Career milestones</h2><p class="help">Check or uncheck a milestone to update your progress. Your starting ratings are marked complete.</p>
+      <div class="progress-info"><strong id="milestone-count">4 of 6 complete</strong><span id="milestone-percent">67%</span></div><div class="track" role="progressbar" aria-label="Career milestones complete" aria-valuemin="0" aria-valuemax="6" aria-valuenow="4"><div class="fill" id="progress-fill"></div></div>
+      <div class="milestones" id="milestone-list">
+        <label class="milestone done"><input type="checkbox" data-step="solo" checked><span>First solo flight</span></label>
+        <label class="milestone done"><input type="checkbox" data-step="private" checked><span>Private Pilot</span></label>
+        <label class="milestone done"><input type="checkbox" data-step="instrument" checked><span>Instrument rating</span></label>
+        <label class="milestone done"><input type="checkbox" data-step="commercial" checked><span>Commercial certificate</span></label>
+        <label class="milestone"><input type="checkbox" data-step="cfi"><span>Certified Flight Instructor</span></label>
+        <label class="milestone"><input type="checkbox" data-step="regional"><span>Regional pilot target · 2030</span></label>
+      </div>
+    </section>
+    <section class="panel">
+      <p class="eyebrow">Recent entries</p><h2>Flight log</h2>
+      <div class="table-wrap"><table><thead><tr><th>Date</th><th>Aircraft</th><th>Route</th><th>Total</th><th>PIC</th><th>XC</th><th>Night</th><th>Instrument</th><th>Action</th></tr></thead><tbody id="flight-rows"></tbody></table><p id="empty-log" class="empty">No new entries yet. Add your next flight above.</p></div>
+      <p class="help">CSV export includes flights entered in this app, not the résumé baseline. Keep your official logbook as the record of flight time.</p>
+      <div class="actions"><button class="button danger" id="clear-entries" type="button">Clear saved entries</button></div>
+    </section>
+  </main>
+  <footer>Flight Log · <a href="index.html">Return to Chas Brooks’s portfolio</a></footer>
+  <script>
+    (function () {
+      var key = "chasBrooksFlightLogV1";
+      var original = {
+        baseline: { total: 270, pic: 160, xc: 150, instrument: 55 },
+        entries: [],
+        milestones: { solo: true, private: true, instrument: true, commercial: true, cfi: false, regional: false }
+      };
+      function readState() {
+        try {
+          var saved = JSON.parse(localStorage.getItem(key) || "null");
+          if (saved && saved.baseline && Array.isArray(saved.entries) && saved.milestones) return saved;
+        } catch (error) {}
+        return JSON.parse(JSON.stringify(original));
+      }
+      var state = readState();
+      function save() {
+        try { localStorage.setItem(key, JSON.stringify(state)); }
+        catch (error) { document.getElementById("form-status").textContent = "Browser storage is unavailable. Export your entries to keep a copy."; }
+      }
+      function number(value) { var parsed = Number(value); return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0; }
+      function display(value) { return number(value).toFixed(1).replace(/\.0$/, ""); }
+      function setValue(id, value) { document.getElementById(id).value = value; }
+      function refreshTotals() {
+        var sums = { total: number(state.baseline.total), pic: number(state.baseline.pic), xc: number(state.baseline.xc), instrument: number(state.baseline.instrument), night: 0 };
+        state.entries.forEach(function (entry) {
+          Object.keys(sums).forEach(function (field) { sums[field] += number(entry[field]); });
+        });
+        document.getElementById("total-hours").textContent = display(sums.total) + "+";
+        document.getElementById("pic-hours").textContent = display(sums.pic);
+        document.getElementById("xc-hours").textContent = display(sums.xc);
+        document.getElementById("instrument-hours").textContent = display(sums.instrument);
+      }
+      function element(tag, text, className) {
+        var el = document.createElement(tag);
+        if (text !== undefined) el.textContent = text;
+        if (className) el.className = className;
+        return el;
+      }
+      function refreshRows() {
+        var tbody = document.getElementById("flight-rows");
+        tbody.textContent = "";
+        var empty = document.getElementById("empty-log");
+        empty.hidden = state.entries.length > 0;
+        state.entries.forEach(function (entry, index) {
+          var row = document.createElement("tr");
+          ["date", "aircraft", "route", "total", "pic", "xc", "night", "instrument"].forEach(function (keyName) {
+            row.appendChild(element("td", keyName === "date" || keyName === "aircraft" || keyName === "route" ? entry[keyName] : display(entry[keyName])));
+          });
+          var action = element("td");
+          var remove = element("button", "Remove", "delete-row");
+          remove.type = "button"; remove.setAttribute("data-remove", String(index));
+          remove.setAttribute("aria-label", "Remove flight on " + entry.date);
+          action.appendChild(remove); row.appendChild(action); tbody.appendChild(row);
+        });
+      }
+      function refreshMilestones() {
+        var inputs = document.querySelectorAll("[data-step]");
+        var done = 0;
+        inputs.forEach(function (input) {
+          var checked = Boolean(state.milestones[input.getAttribute("data-step")]);
+          input.checked = checked;
+          input.parentElement.classList.toggle("done", checked);
+          if (checked) done += 1;
+        });
+        var percent = Math.round(done / inputs.length * 100);
+        document.getElementById("milestone-count").textContent = done + " of " + inputs.length + " complete";
+        document.getElementById("milestone-percent").textContent = percent + "%";
+        document.getElementById("progress-fill").style.width = percent + "%";
+        document.querySelector('[role="progressbar"]').setAttribute("aria-valuenow", String(done));
+      }
+      function refresh() {
+        refreshTotals(); refreshRows(); refreshMilestones();
+        setValue("base-total", state.baseline.total); setValue("base-pic", state.baseline.pic);
+        setValue("base-xc", state.baseline.xc); setValue("base-inst", state.baseline.instrument);
+      }
+      document.getElementById("baseline-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        state.baseline = {
+          total: number(document.getElementById("base-total").value),
+          pic: number(document.getElementById("base-pic").value),
+          xc: number(document.getElementById("base-xc").value),
+          instrument: number(document.getElementById("base-inst").value)
+        };
+        save(); refresh(); document.getElementById("baseline-status").textContent = "Baseline saved.";
+      });
+      document.getElementById("flight-form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var form = event.currentTarget;
+        var entry = {
+          date: form.elements.date.value,
+          aircraft: form.elements.aircraft.value.trim(),
+          route: form.elements.route.value.trim(),
+          total: number(form.elements.total.value),
+          pic: number(form.elements.pic.value),
+          xc: number(form.elements.xc.value),
+          night: number(form.elements.night.value),
+          instrument: number(form.elements.instrument.value)
+        };
+        if (!entry.date || !entry.aircraft || !entry.route || entry.total <= 0) {
+          document.getElementById("form-status").textContent = "Add a date, aircraft, route, and positive flight time.";
+          return;
+        }
+        if (entry.pic > entry.total || entry.xc > entry.total || entry.night > entry.total || entry.instrument > entry.total) {
+          document.getElementById("form-status").textContent = "Each category must be no greater than the total time for this flight.";
+          return;
+        }
+        state.entries.unshift(entry); save(); refresh(); form.reset();
+        document.getElementById("flight-date").valueAsDate = new Date();
+        document.getElementById("form-status").textContent = "Flight saved in this browser.";
+      });
+      document.getElementById("milestone-list").addEventListener("change", function (event) {
+        var input = event.target;
+        if (!input.matches("[data-step]")) return;
+        state.milestones[input.getAttribute("data-step")] = input.checked;
+        save(); refreshMilestones();
+      });
+      document.getElementById("flight-rows").addEventListener("click", function (event) {
+        var button = event.target.closest("[data-remove]");
+        if (!button) return;
+        state.entries.splice(Number(button.getAttribute("data-remove")), 1);
+        save(); refresh();
+      });
+      document.getElementById("clear-entries").addEventListener("click", function () {
+        if (!window.confirm("Clear all flight entries saved in this browser? Your baseline and milestones will stay.")) return;
+        state.entries = []; save(); refresh();
+      });
+      document.getElementById("export-csv").addEventListener("click", function () {
+        var columns = ["date", "aircraft", "route", "total", "pic", "xc", "night", "instrument"];
+        function quote(value) { return '"' + String(value).replace(/"/g, '""') + '"'; }
+        var lines = [columns.join(",")].concat(state.entries.map(function (entry) {
+          return columns.map(function (column) { return quote(entry[column]); }).join(",");
+        }));
+        var blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement("a"); link.href = url; link.download = "chas-brooks-flight-log.csv";
+        document.body.appendChild(link); link.click(); link.remove(); URL.revokeObjectURL(url);
+      });
+      document.getElementById("flight-date").valueAsDate = new Date();
+      refresh();
+    })();
+  </script>
+</body>
+</html>

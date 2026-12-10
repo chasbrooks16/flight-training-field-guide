@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare editable flight-training cost estimates using your own flight school rates.">
+  <title>Flight Training Cost Planner | Flight Training Field Guide</title><link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="nav-shell"><a class="brand" href="index.html">FLIGHT <span>FIELD GUIDE</span></a><nav class="nav-links" aria-label="Main navigation"><a href="index.html">Start here</a><a href="roadmap.html">Training roadmap</a><a href="cost-planner.html" aria-current="page">Cost planner</a><a href="careers.html">Career paths</a><a href="aviation.html">My journey</a></nav></div></header>
+  <main id="main">
+    <section class="page-hero"><div class="container"><p class="eyebrow">Bring your school’s rates</p><h1>Flight training cost planner</h1><p class="lead">Compare two schools using the same training assumptions. Change every number to match the quotes you receive; sample values are only there to demonstrate the calculator.</p></div></section>
+    <section class="section"><div class="container">
+      <div class="panel planner-controls"><div><label for="goal-select"><strong>What are you estimating?</strong></label><select id="goal-select"><option>Private pilot training</option><option>Instrument rating</option><option>Commercial pilot training</option><option>Flight instructor training</option><option>Custom training plan</option></select></div><p class="site-note">This label organizes your estimate. Enter the hours and costs from your own plan; the tool does not assume FAA minimum hours are enough for every student.</p></div>
+      <div class="school-grid">
+        <form class="school-form panel" data-school="a">
+          <div class="school-heading"><div><p class="eyebrow">Scenario A</p><label class="sr-only" for="school-a-name">School A name</label><input id="school-a-name" class="school-name" data-field="name" value="Example school A" maxlength="40"></div><button type="button" class="text-button" data-reset="a">Reset example</button></div>
+          <div class="form-grid">
+            <label>Aircraft rental per hour <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="aircraftRate" value="75"></span></label>
+            <label>Flight hours planned <input type="number" min="0" step="0.1" data-field="flightHours" value="40"></label>
+            <label class="check-field"><input type="checkbox" data-field="tach"><span>Rental charged by tach time</span></label>
+            <label>Tach-billed hours as % of flight time <input type="number" min="1" max="100" step="1" data-field="tachFactor" value="100"></label>
+            <label>Fuel burn (gallons per flight hour) <input type="number" min="0" step="0.1" data-field="gph" value="6"></label>
+            <label>Fuel price per gallon <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="fuelPrice" value="4.95"></span></label>
+            <label class="check-field"><input type="checkbox" data-field="wet"><span>Wet rental (fuel included)</span></label>
+            <label>Instructor rate per hour <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="instructorRate" value="35"></span></label>
+            <label>Instructor hours planned <input type="number" min="0" step="0.1" data-field="instructorHours" value="30"></label>
+          </div>
+          <h3 class="form-subhead">Other costs for this plan</h3>
+          <div class="form-grid form-grid-costs">
+            <label>Medical <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="medical" value="60"></span></label>
+            <label>Equipment <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="equipment" value="350"></span></label>
+            <label>Charts and books <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="books" value="50"></span></label>
+            <label>Written test fee <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="written" value="70"></span></label>
+            <label>Designated examiner / checkride <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="examiner" value="200"></span></label>
+            <label>Subscriptions and ground school <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="subscription" value="49.95"></span></label>
+            <label>Other costs <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="other" value="0"></span></label>
+          </div>
+          <div class="estimate-total"><span>Estimated total</span><output data-total="a">$0.00</output><small data-breakdown="a"></small></div>
+        </form>
+        <form class="school-form panel" data-school="b">
+          <div class="school-heading"><div><p class="eyebrow">Scenario B</p><label class="sr-only" for="school-b-name">School B name</label><input id="school-b-name" class="school-name" data-field="name" value="Example school B" maxlength="40"></div><button type="button" class="text-button" data-reset="b">Reset example</button></div>
+          <div class="form-grid">
+            <label>Aircraft rental per hour <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="aircraftRate" value="95"></span></label>
+            <label>Flight hours planned <input type="number" min="0" step="0.1" data-field="flightHours" value="40"></label>
+            <label class="check-field"><input type="checkbox" data-field="tach"><span>Rental charged by tach time</span></label>
+            <label>Tach-billed hours as % of flight time <input type="number" min="1" max="100" step="1" data-field="tachFactor" value="100"></label>
+            <label>Fuel burn (gallons per flight hour) <input type="number" min="0" step="0.1" data-field="gph" value="6"></label>
+            <label>Fuel price per gallon <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="fuelPrice" value="5.25"></span></label>
+            <label class="check-field"><input type="checkbox" data-field="wet"><span>Wet rental (fuel included)</span></label>
+            <label>Instructor rate per hour <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="instructorRate" value="45"></span></label>
+            <label>Instructor hours planned <input type="number" min="0" step="0.1" data-field="instructorHours" value="30"></label>
+          </div>
+          <h3 class="form-subhead">Other costs for this plan</h3>
+          <div class="form-grid form-grid-costs">
+            <label>Medical <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="medical" value="100"></span></label>
+            <label>Equipment <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="equipment" value="400"></span></label>
+            <label>Charts and books <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="books" value="80"></span></label>
+            <label>Written test fee <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="written" value="175"></span></label>
+            <label>Designated examiner / checkride <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="examiner" value="900"></span></label>
+            <label>Subscriptions and ground school <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="subscription" value="200"></span></label>
+            <label>Other costs <span class="money-input"><span>$</span><input type="number" min="0" step="0.01" data-field="other" value="0"></span></label>
+          </div>
+          <div class="estimate-total"><span>Estimated total</span><output data-total="b">$0.00</output><small data-breakdown="b"></small></div>
+        </form>
+      </div>
+      <div class="panel comparison-result" aria-live="polite"><p class="eyebrow">Side-by-side comparison</p><h2 id="comparison-title">Your estimate difference</h2><p id="comparison-copy" class="lead"></p><p class="site-note">Example rates are illustrative only and are not a school quote or national average. Ask each school what its rate includes. This estimate excludes any category you leave at $0.</p></div>
+      <div class="callout planner-note"><strong>How the math works:</strong> aircraft rate × billable rental hours, instructor rate × instruction hours, plus estimated fuel when the rental is dry and the other costs you enter. If your school uses tach billing, adjust the billed-hour percentage to match its policy.</div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p>Flight Training Field Guide · Chas Brooks</p><p><a href="roadmap.html">Training roadmap</a> · <a href="aviation.html">My journey</a></p></div></footer>
+  <script src="js/cost-planner.js"></script>
+</body>
+</html>
